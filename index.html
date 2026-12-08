@@ -3,81 +3,835 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tara-flix | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Tara-flix | Tarushi Nandwani</title>
+    <style>
+        :root {
+            --bg-black: #141414;
+            --bg-dark: #0b0b0b;
+            --netflix-red: #e50914;
+            --netflix-red-hover: #f40612;
+            --text-gray: #808080;
+            --card-bg: #1f1f1f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- PROFILE GATE SCREEN --- */
+        .profile-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-black);
+            transition: opacity 0.4s ease;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .profile-screen.fade-out {
+            opacity: 0;
+        }
+
+        .profile-screen h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .profile-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            max-width: 900px;
+        }
+
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            width: 130px;
+            transition: transform 0.2s ease;
+        }
+
+        .profile:hover {
+            transform: scale(1.06);
+        }
+
+        .profile-icon {
+            width: 130px;
+            height: 130px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 3px solid transparent;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            transition: border-color 0.2s ease;
+        }
+
+        .profile:hover .profile-icon {
+            border-color: #fff;
+        }
+
+        .profile span {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            transition: color 0.2s ease;
+        }
+
+        .profile:hover span {
+            color: #fff;
+        }
+
+        /* Distinct Netflix Avatar Gradients */
+        .avatar-recruiter { background: linear-gradient(135deg, #e50914, #831010); }
+        .avatar-data { background: linear-gradient(135deg, #0071eb, #003975); }
+        .avatar-leadership { background: linear-gradient(135deg, #e87c03, #8a4900); }
+        .avatar-retail { background: linear-gradient(135deg, #2bb540, #135c1e); }
+        .avatar-beyond { background: linear-gradient(135deg, #9b51e0, #4a1c75); }
+
+        .manage-profiles {
+            background: transparent;
+            border: 1px solid var(--text-gray);
+            color: var(--text-gray);
+            padding: 0.6rem 1.8rem;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .manage-profiles:hover {
+            border-color: #fff;
+            color: #fff;
+        }
+
+        /* --- NAVBAR --- */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.85) 10%, transparent);
+            transition: background-color 0.3s;
+        }
+
+        .nav.scrolled {
+            background-color: var(--bg-dark);
+        }
+
+        .nav__left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            color: var(--netflix-red);
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+        }
+
+        .nav__links {
+            display: flex;
+            gap: 18px;
+            list-style: none;
+            font-size: 0.9rem;
+            color: #e5e5e5;
+        }
+
+        .nav__links li {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav__links li:hover {
+            color: #b3b3b3;
+        }
+
+        .nav__right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .music-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .music-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .switch-profile-btn {
+            background: var(--netflix-red);
+            border: none;
+            color: white;
+            padding: 7px 14px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* --- HERO BANNER --- */
+        .hero {
+            position: relative;
+            height: 75vh;
+            min-height: 480px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 4%;
+        }
+
+        .hero__overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(20,20,20,0.95) 25%, rgba(20,20,20,0.4) 70%, rgba(20,20,20,0.2) 100%);
+        }
+
+        .hero__contents {
+            position: relative;
+            z-index: 2;
+            max-width: 620px;
+            margin-top: 40px;
+        }
+
+        .hero__badge {
+            display: inline-block;
+            background: var(--netflix-red);
+            padding: 3px 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            border-radius: 2px;
+        }
+
+        .hero__title {
+            font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 14px;
+        }
+
+        .hero__meta {
+            color: #46d369;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+
+        .hero__meta span {
+            color: #bcbcbc;
+            font-weight: 400;
+            margin-left: 8px;
+        }
+
+        .hero__description {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: #e5e5e5;
+            margin-bottom: 24px;
+        }
+
+        .hero__buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .btn--play {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .btn--info {
+            background-color: rgba(109, 109, 110, 0.7);
+            color: #fff;
+        }
+
+        .hero--fadeBottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 7.4rem;
+            background-image: linear-gradient(180deg, transparent, rgba(20, 20, 20, 0.61), var(--bg-black));
+        }
+
+        /* --- ROWS & CARDS --- */
+        .rows-container {
+            position: relative;
+            z-index: 5;
+            margin-top: -40px;
+            padding-bottom: 60px;
+        }
+
+        .row {
+            margin-bottom: 35px;
+            padding-left: 4%;
+        }
+
+        .row h2 {
+            font-size: 1.35rem;
+            margin-bottom: 14px;
+            color: #e5e5e5;
+        }
+
+        .row__posters {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding: 10px 4% 20px 0;
+            scrollbar-width: none;
+        }
+
+        .row__posters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .poster__card {
+            flex: 0 0 260px;
+            height: 155px;
+            background: var(--card-bg);
+            border-radius: 6px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #2d2d2d;
+            transition: transform 0.28s ease, border-color 0.28s ease;
+        }
+
+        .poster__card:hover {
+            transform: scale(1.07);
+            border-color: #fff;
+            z-index: 10;
+        }
+
+        .poster__tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--netflix-red);
+            font-weight: 800;
+        }
+
+        .poster__info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .poster__info p {
+            font-size: 0.85rem;
+            color: #b3b3b3;
+        }
+
+        /* --- MODAL --- */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: #181818;
+            max-width: 650px;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.9);
+            border: 1px solid #333;
+        }
+
+        .modal-header {
+            padding: 28px;
+            background: linear-gradient(135deg, #2b090b, #181818);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-close {
+            background: #141414;
+            color: #fff;
+            border: 1px solid #555;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 24px 28px 32px;
+        }
+
+        .modal-meta {
+            color: #46d369;
+            font-weight: bold;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+        }
+
+        .modal-body ul {
+            margin-left: 18px;
+            line-height: 1.65;
+            color: #dcdcdc;
+        }
+
+        .modal-body li {
+            margin-bottom: 8px;
+        }
+
+        /* --- FLOATING SPOTIFY PLAYER --- */
+        .spotify-drawer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 150;
+            background: #181818;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        @media (max-width: 768px) {
+            .nav__links { display: none; }
+            .profile { width: 105px; }
+            .profile-icon { width: 105px; height: 105px; }
+        }
+    </style>
 </head>
 <body>
 
+    <!-- PROFILE SELECTION SCREEN -->
     <div id="profile-screen" class="profile-screen">
         <h1>Who's watching?</h1>
         <div class="profile-container">
-            <div class="profile" onclick="selectProfile()">
-                <div class="profile-icon">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Tara">
-                </div>
-                <span>Tara</span>
-            </div>
-            <div class="profile" onclick="selectProfile()">
-                <div class="profile-icon guest">
-                    <span>+</span>
-                </div>
+            <div class="profile" onclick="selectProfile('recruiter')">
+                <div class="profile-icon avatar-recruiter">💼</div>
                 <span>Recruiter</span>
             </div>
+            <div class="profile" onclick="selectProfile('data')">
+                <div class="profile-icon avatar-data">📊</div>
+                <span>Data & Tech</span>
+            </div>
+            <div class="profile" onclick="selectProfile('leadership')">
+                <div class="profile-icon avatar-leadership">🎤</div>
+                <span>Leadership</span>
+            </div>
+            <div class="profile" onclick="selectProfile('retail')">
+                <div class="profile-icon avatar-retail">🛍️</div>
+                <span>Retail & Grit</span>
+            </div>
+            <div class="profile" onclick="selectProfile('beyond')">
+                <div class="profile-icon avatar-beyond">✨</div>
+                <span>Beyond the CV</span>
+            </div>
         </div>
-        <button class="manage-profiles">MANAGE PROFILES</button>
+        <button class="manage-profiles" onclick="selectProfile('recruiter')">QUICK ENTER</button>
     </div>
 
+    <!-- MAIN NETFLIX INTERFACE -->
     <div id="main-content" class="main-content hidden">
-        <nav class="nav">
-            <h1 class="logo">TARA-FLIX</h1>
+        <nav class="nav" id="navbar">
+            <div class="nav__left">
+                <h1 class="logo" onclick="returnToProfiles()">TARA-FLIX</h1>
+                <ul class="nav__links">
+                    <li onclick="selectProfile('recruiter')">Home</li>
+                    <li onclick="selectProfile('data')">Data Projects</li>
+                    <li onclick="selectProfile('leadership')">Leadership</li>
+                    <li onclick="selectProfile('beyond')">About Tara</li>
+                </ul>
+            </div>
             <div class="nav__right">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile" class="nav__avatar">
+                <button class="music-btn" onclick="toggleSpotify()">🎵 Vibes</button>
+                <button class="switch-profile-btn" id="current-profile-label" onclick="returnToProfiles()">Switch Profile</button>
             </div>
         </nav>
 
-        <header class="hero">
+        <!-- HERO SECTION -->
+        <header class="hero" id="hero-banner">
+            <div class="hero__overlay"></div>
             <div class="hero__contents">
-                <h1 class="hero__title">THE PRESIDENT</h1>
-                <p class="hero__description">
-                    98% Match | 2025 | 1 Season | Lead Role <br>
-                    Leading governance and operational management of AISOC UNSW, 
-                    delivering high-impact tech conferences like AICON.
-                </p>
+                <span class="hero__badge" id="hero-badge">TARA-FLIX ORIGINAL</span>
+                <h1 class="hero__title" id="hero-title">THE PRESIDENT</h1>
+                <div class="hero__meta" id="hero-meta">99% Match <span>2024 – 2026 • UNSW Sydney</span></div>
+                <p class="hero__description" id="hero-description"></p>
                 <div class="hero__buttons">
-                    <button class="btn btn--play">▶ Play</button>
-                    <button class="btn btn--list">+ My List</button>
+                    <button class="btn btn--play" id="hero-play-btn">▶ View Highlights</button>
+                    <a href="https://www.linkedin.com/in/tarushi-nandwani/" target="_blank" style="text-decoration:none;">
+                        <button class="btn btn--info">ⓘ LinkedIn</button>
+                    </a>
                 </div>
             </div>
             <div class="hero--fadeBottom"></div>
         </header>
 
-        <div class="row">
-            <h2>The UTS Indian Society Franchise</h2>
-            <div class="row__posters">
-                <div class="poster__card">
-                    <div class="poster__info">
-                        <h3>UTS: Part 2</h3>
-                        <p>Events Director (2026)</p>
-                    </div>
+        <!-- DYNAMIC ROWS -->
+        <div class="rows-container" id="rows-container"></div>
+    </div>
+
+    <!-- DETAILS MODAL -->
+    <div id="info-modal" class="modal-backdrop hidden" onclick="closeModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div>
+                    <span class="hero__badge" id="modal-tag">FEATURED</span>
+                    <h2 id="modal-title" style="margin-top:6px;">Title</h2>
                 </div>
-                <div class="poster__card">
-                    <div class="poster__info">
-                        <h3>UTS: Part 1</h3>
-                        <p>Events Coordinator (2025)</p>
-                    </div>
-                </div>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-meta" id="modal-meta">2026 • UNSW Sydney</div>
+                <ul id="modal-bullets"></ul>
             </div>
         </div>
     </div>
 
+    <!-- SPOTIFY MINI PLAYER DRAWER -->
+    <div id="spotify-drawer" class="spotify-drawer hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.8rem; color:#aaa;">
+            <span>Now Playing on Tara-flix</span>
+            <span style="cursor:pointer; color:#fff;" onclick="toggleSpotify()">✕</span>
+        </div>
+        <!-- Replace the playlist ID below with your favorite Spotify playlist or track ID -->
+        <iframe style="border-radius:8px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0" width="300" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
     <script>
-        function selectProfile() {
-            document.getElementById('profile-screen').classList.add('fade-out');
-            setTimeout(() => {
-                document.getElementById('profile-screen').style.display = 'none';
-                document.getElementById('main-content').classList.remove('hidden');
-            }, 500);
+        const portfolioData = {
+            recruiter: {
+                label: "Profile: Recruiter",
+                badge: "TOP PICK FOR HIRING MANAGERS",
+                title: "TARUSHI NANDWANI",
+                meta: "99% Match • Bachelor of Data Science & Decisions (UNSW)",
+                desc: "Business Data Science major combining Python, R, and SQL analytics with proven governance across Arc-affiliated clubs and high-volume customer service.",
+                bg: "linear-gradient(135deg, #1e130c, #9a8478)",
+                heroDetails: {
+                    tag: "EXECUTIVE SUMMARY",
+                    title: "Tarushi (Tara) Nandwani",
+                    meta: "Sydney, NSW • UNSW Sydney (2024 – Present)",
+                    bullets: [
+                        "Pursuing a Bachelor of Data Science and Decisions (Business Data Science major) at UNSW Sydney.",
+                        "Hands-on experience screening 9M+ observation datasets in Python, building causal models in R, and maintaining compliance-ready documentation.",
+                        "Proven student leader: Former President of UNSW AISOC, Secretary of UNSW Indian Society & WIMSOC, and City of Sydney International Student Leadership Ambassador."
+                    ]
+                },
+                rows: [
+                    {
+                        title: "Trending Now: Flagship Experiences",
+                        items: [
+                            { tag: "DATA CAPSTONE", title: "Gulf Stream Analysis", sub: "UNSW DATA3001 • 2026", meta: "Python • 9M+ Observations", bullets: ["Screened a dataset of over 9 million observations from 1,666 drifters using error and time-gap quality thresholds.", "Led research question, motivation, and conclusions evaluating weighting approaches for mean surface currents."] },
+                            { tag: "FOUNDER & PRESIDENT", title: "UNSW AI Society", sub: "AISOC • 2024–2025", meta: "200+ Attendees • AICON", bullets: ["Led governance, Arc re-affiliation, grants, and compliance for UNSW's AI Society.", "Founded and delivered AICON, UNSW's inaugural AI conference for 200+ attendees.", "Spoke as a student panellist alongside the UNSW Vice-Chancellor at a UNSW & Business Sydney event."] },
+                            { tag: "CIVIC LEADERSHIP", title: "City of Sydney ISLA", sub: "Ambassador • 2026–2027", meta: "Municipal Leadership", bullets: ["Selected as an International Student Leadership Ambassador representing international students across Sydney.", "Re-appointed for a consecutive term in 2027."] },
+                            { tag: "ECONOMETRICS", title: "Causal & ML Models", sub: "ECON3203 & ECON3210", meta: "R (fixest) & Python", bullets: ["Built causal and predictive models for Project STAR in shared Colab notebooks.", "Executed staggered Difference-in-Differences (Sun & Abraham estimator) in R linking hospitalisation and economic data."] }
+                        ]
+                    },
+                    {
+                        title: "Core Technical & Professional Toolkit",
+                        items: [
+                            { tag: "LANGUAGES", title: "Python, R & SQL", sub: "Data Science Stack", meta: "Analytics & Modelling", bullets: ["Data cleaning, large-dataset screening, regression, causal inference, and reproducible notebooks in Google Colab and R."] },
+                            { tag: "GOVERNANCE", title: "Secretary Roles x2", sub: "Indian Soc & WIMSOC", meta: "2025 – Present", bullets: ["Maintain official club records, meeting minutes, Arc re-affiliation, grants, and award nominations.", "Delivered remarks alongside the Consul-General and UNSW Deputy Vice-Chancellor Global at Gandhi Jayanti."] },
+                            { tag: "OPERATIONS", title: "Multi-Brand Retail", sub: "JB Hi-Fi, Myer & More", meta: "2024 – Present", bullets: ["Balanced part-time customer service roles at JB Hi-Fi, Myer, Glue Store, and Supre alongside full-time university study."] }
+                        ]
+                    }
+                ]
+            },
+            data: {
+                label: "Profile: Data & Tech",
+                badge: "DATA SCIENCE ORIGINAL",
+                title: "9 MILLION DRIFTERS",
+                meta: "98% Match • UNSW DATA3001 Capstone (2026)",
+                desc: "Screening over 9 million oceanographic observations from 1,666 drifters in Python to uncover how weighting methods shift surface current estimates.",
+                bg: "linear-gradient(135deg, #0f2027, #203a43, #2c5364)",
+                heroDetails: {
+                    tag: "CAPSTONE PROJECT",
+                    title: "Gulf Stream Surface Current Analysis",
+                    meta: "UNSW DATA3001 • 2026",
+                    bullets: [
+                        "Screened 9,000,000+ observations across 1,666 drifters using strict error and time-gap quality thresholds.",
+                        "Investigated how different statistical weighting approaches alter mean surface current estimates and mapped reliability zones.",
+                        "Built reproducible Python analysis pipelines and presented findings in a 5-person capstone team."
+                    ]
+                },
+                rows: [
+                    {
+                        title: "Data Science & Econometrics Originals",
+                        items: [
+                            { tag: "PYTHON", title: "Gulf Stream Capstone", sub: "DATA3001 • 2026", meta: "9M+ Rows Screened", bullets: ["Produced a cleaned oceanographic dataset from 1,666 drifters.", "Led framing of research questions, motivation, and final conclusions."] },
+                            { tag: "CAUSAL & ML", title: "Project STAR Analysis", sub: "ECON3203 • 2026", meta: "Google Colab • Python", bullets: ["Standardised experimental education data, ran covariate balance checks, and built causal & predictive pipelines."] },
+                            { tag: "ECONOMETRICS", title: "Staggered DiD in R", sub: "ECON3210 • 2025", meta: "R • fixest package", bullets: ["Implemented the Sun and Abraham staggered Difference-in-Differences estimator on panel data linking hospitalisation and economic outcomes."] },
+                            { tag: "COURSEWORK", title: "UNSW Quantitative Core", sub: "2024 – Present", meta: "Business Data Science", bullets: ["Completed Big Data Econometrics, Applied Econometrics, Kernel Smoothing & GAMs, Linear Algebra, and Data Science in Practice."] }
+                        ]
+                    }
+                ]
+            },
+            leadership: {
+                label: "Profile: Leadership",
+                badge: "CAMPUS BLOCKBUSTER",
+                title: "THE PRESIDENT: AISOC",
+                meta: "100% Match • 2024 – 2025 • 200+ Attendees",
+                desc: "From Director of PR to President of the UNSW Artificial Intelligence Society—founding AICON and representing students alongside the Vice-Chancellor.",
+                bg: "linear-gradient(135deg, #4b134f, #c94b4b)",
+                heroDetails: {
+                    tag: "LEADERSHIP SPOTLIGHT",
+                    title: "President, UNSW Artificial Intelligence Society",
+                    meta: "Dec 2024 – Oct 2025",
+                    bullets: [
+                        "Directed club governance, compliance, grants, and event approvals within Arc guidelines.",
+                        "Founded and executed AICON, UNSW's first AI conference, welcoming over 200 attendees.",
+                        "Represented the student perspective as a panellist alongside the UNSW Vice-Chancellor at a Business Sydney event."
+                    ]
+                },
+                rows: [
+                    {
+                        title: "Executive & Governance Series",
+                        items: [
+                            { tag: "SECRETARY", title: "UNSW Indian Society", sub: "Mar 2026 – Present", meta: "Arc-Affiliated", bullets: ["Manage club records, Arc re-affiliation, grants, and award nominations.", "Delivered remarks alongside the Consul-General and UNSW DVC Global at Gandhi Jayanti."] },
+                            { tag: "SECRETARY", title: "Women in Management", sub: "WIMSOC • Oct 2025–Present", meta: "Arc-Affiliated", bullets: ["Coordinate administrative workflows, compliance deadlines, grants, and bookings."] },
+                            { tag: "EVENTS DIRECTOR", title: "UTS Indian Society", sub: "Nov 2024 – Mar 2026", meta: "Desi Ball & Cultural Events", bullets: ["Progressed from Events Coordinator to Events Director, leading logistics, volunteers, and compliance for the annual Desi Ball."] },
+                            { tag: "VICE CHAIRPERSON", title: "TEDx ATLAS SkillTech", sub: "Mumbai • 2023", meta: "Inaugural Conference", bullets: ["Co-led the university's first independently organised TEDx event across speaker curation, program, marketing, and logistics."] }
+                        ]
+                    },
+                    {
+                        title: "Ambassadorships",
+                        items: [
+                            { tag: "CIVIC", title: "City of Sydney ISLA", sub: "2026 – 2027 Term", meta: "International Student Leader", bullets: ["Represent and engage international students across Sydney; re-appointed for 2027."] },
+                            { tag: "ENTREPRENEURSHIP", title: "UNSW Founders", sub: "Events Team • 2026", meta: "Student Ambassador", bullets: ["Promote startup programs and support entrepreneurship events across diverse student communities."] }
+                        ]
+                    }
+                ]
+            },
+            retail: {
+                label: "Profile: Retail & Grit",
+                badge: "REAL-WORLD EXPERIENCE",
+                title: "HIGH-VOLUME HUSTLE",
+                meta: "97% Match • 2024 – Present • Sydney, NSW",
+                desc: "Balancing full-time Data Science studies and multiple executive society roles with fast-paced retail operations across Sydney's top stores.",
+                bg: "linear-gradient(135deg, #134e5e, #71b280)",
+                heroDetails: {
+                    tag: "WORK ETHIC",
+                    title: "Customer Service & Retail Operations",
+                    meta: "2024 – Present",
+                    bullets: [
+                        "Simultaneously managed part-time retail shifts with full-time quantitative coursework at UNSW.",
+                        "Experienced in high-volume point-of-sale accuracy, returns processing, and customer product enquiries."
+                    ]
+                },
+                rows: [
+                    {
+                        title: "Retail & Customer Experience",
+                        items: [
+                            { tag: "TECH RETAIL", title: "JB Hi-Fi", sub: "Team Member • Oct 2026–Present", meta: "Consumer Electronics", bullets: ["Deliver product advice and fast, accurate point-of-sale service in a high-traffic retail environment."] },
+                            { tag: "DEPARTMENT STORE", title: "Myer", sub: "Team Member • 2026–Present", meta: "Customer Service", bullets: ["Handle customer enquiries, returns, and floor presentation standards."] },
+                            { tag: "APPAREL", title: "Glue Store & Supre", sub: "2024 – 2026", meta: "Fashion Retail", bullets: ["Worked as a Team Member at Glue Store (Mar 2025–Feb 2026) and Casual Team Member at Supre (Aug–Dec 2024)."] }
+                        ]
+                    },
+                    {
+                        title: "Verified Workplace Certifications",
+                        items: [
+                            { tag: "HEALTH & SAFETY", title: "First Aid & CPR", sub: "HLTAID011 / 010 / 009", meta: "Certified", bullets: ["HLTAID011 Provide First Aid, HLTAID010 Basic Emergency Life Support, and HLTAID009 CPR."] },
+                            { tag: "COMPLIANCE", title: "Food Safety & Manual Handling", sub: "NSW Food Authority", meta: "Certified", bullets: ["NSW Food Authority Food Safety Certificate and Workplace Manual Handling certification."] }
+                        ]
+                    }
+                ]
+            },
+            beyond: {
+                label: "Profile: Beyond the CV",
+                badge: "BEHIND THE SCENES",
+                title: "ABOUT TARA",
+                meta: "100% Authentic • Mumbai ✈️ Sydney",
+                desc: "Multilingual communicator, community builder, and analytical thinker passionate about turning messy data—and big event ideas—into reality.",
+                bg: "linear-gradient(135deg, #360033, #0b8793)",
+                heroDetails: {
+                    tag: "FUN FACTS & BIO",
+                    title: "Get to Know Tarushi (Tara)",
+                    meta: "Sydney, Australia",
+                    bullets: [
+                        "Speaks 5 languages: Native in English, Hindi, and Sindhi, plus novice proficiency in Punjabi and French.",
+                        "Has organised everything from a 200+ person AI conference (AICON) and TEDx in Mumbai to annual Desi Balls.",
+                        "Click the '🎵 Vibes' button in the top right to listen to a chill study/browsing playlist while exploring!"
+                    ]
+                },
+                rows: [
+                    {
+                        title: "Fun Facts & Trivia",
+                        items: [
+                            { tag: "POLYGLOT", title: "5 Languages", sub: "English, Hindi, Sindhi +", meta: "Communication", bullets: ["Native fluency in English, Hindi, and Sindhi; novice conversational skills in Punjabi and French."] },
+                            { tag: "TWO CITIES", title: "Mumbai to Sydney", sub: "Global Perspective", meta: "International Student Leader", bullets: ["Started university leadership at TEDx ATLAS SkillTech in Mumbai before moving to Sydney for UNSW."] },
+                            { tag: "CONNECT", title: "Let's Chat!", sub: "tarushinandwani@gmail.com", meta: "Sydney, NSW", bullets: ["Email: tarushinandwani@gmail.com", "Phone: +61 480 620 977", "LinkedIn: linkedin.com/in/tarushi-nandwani"] }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        let currentHeroDetails = null;
+
+        function selectProfile(profileKey) {
+            const data = portfolioData[profileKey];
+            if (!data) return;
+
+            document.getElementById('current-profile-label').textContent = data.label + " ▾";
+            document.getElementById('hero-badge').textContent = data.badge;
+            document.getElementById('hero-title').textContent = data.title;
+            document.getElementById('hero-meta').innerHTML = data.meta;
+            document.getElementById('hero-description').textContent = data.desc;
+            document.getElementById('hero-banner').style.background = data.bg;
+            currentHeroDetails = data.heroDetails;
+
+            document.getElementById('hero-play-btn').onclick = () => openModal(currentHeroDetails);
+
+            const rowsContainer = document.getElementById('rows-container');
+            rowsContainer.innerHTML = '';
+
+            data.rows.forEach(row => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'row';
+
+                const h2 = document.createElement('h2');
+                h2.textContent = row.title;
+                rowDiv.appendChild(h2);
+
+                const postersDiv = document.createElement('div');
+                postersDiv.className = 'row__posters';
+
+                row.items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'poster__card';
+                    card.innerHTML = `
+                        <span class="poster__tag">${item.tag}</span>
+                        <div class="poster__info">
+                            <h3>${item.title}</h3>
+                            <p>${item.sub}</p>
+                        </div>
+                    `;
+                    card.onclick = () => openModal(item);
+                    postersDiv.appendChild(card);
+                });
+
+                rowDiv.appendChild(postersDiv);
+                rowsContainer.appendChild(rowDiv);
+            });
+
+            const profileScreen = document.getElementById('profile-screen');
+            const mainContent = document.getElementById('main-content');
+
+            if (!profileScreen.classList.contains('hidden')) {
+                profileScreen.classList.add('fade-out');
+                setTimeout(() => {
+                    profileScreen.classList.add('hidden');
+                    profileScreen.classList.remove('fade-out');
+                    mainContent.classList.remove('hidden');
+                    window.scrollTo(0, 0);
+                }, 350);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         }
+
+        function returnToProfiles() {
+            document.getElementById('main-content').classList.add('hidden');
+            document.getElementById('profile-screen').classList.remove('hidden');
+        }
+
+        function openModal(item) {
+            document.getElementById('modal-tag').textContent = item.tag || 'DETAILS';
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-meta').textContent = item.meta || '';
+            const ul = document.getElementById('modal-bullets');
+            ul.innerHTML = '';
+            (item.bullets || []).forEach(b => {
+                const li = document.createElement('li');
+                li.textContent = b;
+                ul.appendChild(li);
+            });
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+
+        function toggleSpotify() {
+            document.getElementById('spotify-drawer').classList.toggle('hidden');
+        }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
     </script>
 </body>
 </html>
